@@ -33,6 +33,7 @@ Performed annually on regular operational schedule or after replacing .
 - Aquarium bubbler with air stone
 - Sodum Sulphite (Na2SO3) (*5 grams in 500ml for soln*)
 - Thermometer (*Can use Fluke Multimeter*)
+- Barometer
 
 - Sensor Cable 3855 (RS232)
 
@@ -122,7 +123,9 @@ Script files for entering the foil coefficients via text terminal programs will 
 
 ### Calibration
 
-1. Submerge the Optode into the aerated water. Set the `Interval` property to e.g. 30 seconds. Enter the save command and wait until both the temperature and the phase measurements have stabilized:
+<!-- NOTE the following text is verbatim from the user manual -->
+
+1. Submerge the Optode into the aerated water. Set the `Interval` property to e.g. 30 seconds. Enter the `save` command and wait until both the temperature and the phase measurements have stabilized:
 
 ```text
 Set Passkey(1000)
@@ -130,10 +133,52 @@ Set Interval(30)
 Save
 ```
 
+2. Store calibration values by typing: 
+
+```text
+Set Passkey(1000)
+Do CollectCalDataSat
+```
+
+::: {.callout-note}
+The `save` command is automatically performed when you type `Do CollectCalDataSat`. 
+:::
+
+3. Record the barometric pressure in hPa at the site. Set the `CalDataAPress` property to the actual air pressure in hPa at the site:
+
+```text
+Set Passkey(1000)
+Set CalDataAPress (..)
+Save
+```
+
+::: {.callout-warning}
+For maximum accuracy, use the actual atmospheric pressure and do not compensate the air pressure for height above sea level (do not use the sea-level-corrected pressure reported by weather app).
+:::
+
+
+4. Submerge the Optode in the Na2SO3 zero oxygen solution. Make sure that the sensing foil is free from air bubbles. Wait until both the temperature and the phase measurements have stabilized.
+
+5. Enter the `Do CollectCalDataZero` command to store calibration values. The save command is automatically performed:
+```text
+Set Passkey(1000)
+Do CollectCalDataZero
+```
+
+6. Enter the `Do Calibrate` command to effectuate the new calibration and store the new coefficients in the sensor memory. The save command is automatically performed.
+```text
+Set Passkey(1000)
+Do Calibrate
+```
+
 ### Testing and Verification
 
-Describe how to verify successful completion
-of the procedure.
+1. Take the sensor up into the air and rinse off. Flush the sensor well to remove all of the Zero Oxygen water to avoid cross contamination between samples. 
+
+2. Verify that the sensor measures close to 100% oxygen saturation at sea level in dry air.
+
+3. Place the sensor back into the zero oxyen solution and verify that the reading drops to zero. 
+
 
 <!-- Can also add a troubleshooting drop down callout -->
 ::: {.callout-note collapse="true"}
