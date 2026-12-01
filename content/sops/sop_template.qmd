@@ -20,6 +20,10 @@ number-sections: true
 
 **Last reviewed:** Pending
 
+## Measurement Principals and Sensor Description
+
+If this is a general SOP for the sensor, describe the sensor and measurement principals here. 
+
 ## Purpose
 
 Describe the purpose of this procedure.
