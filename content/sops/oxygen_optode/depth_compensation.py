@@ -1,3 +1,13 @@
+"""
+A script to play with depth compensation for dissolved oxygen measurements
+made by the Aanderaa oxygen optode.
+
+Compensation based off the factory user manual. 
+
+NOTE negligible for low dox at depth, do we need to consider?
+
+"""
+
 # From El Nino profile
 O2 = 0.4 # mg/L
 depth = 1000 # dbars 
