@@ -25,6 +25,7 @@ Glider-related Google Cloud Storage (GCS) buckets:
 | [swfscesd-glider-imagery-data-in](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in) | Raw imagery data, from a glider camera |
 | [swfscesd-glider-imagery-metadata](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-metadata) | Glider imagery metadata |
 | [swfscesd-glider-logs](https://console.cloud.google.com/storage/browser/swfscesd-glider-logs) | Log files from glider processing scripts |
+| [ggn-nmfs-osi-dev-1-data/SWFSC/glider](https://console.cloud.google.com/storage/browser/ggn-nmfs-osi-dev-1-data/SWFSC/glider) | Configurations and outputs from imagery inference |
 | todo | PAM data bucket |
 
 For direct links to existing ESD glider data stored in GCS buckets, see the [Deployments](deployments.qmd) page.
