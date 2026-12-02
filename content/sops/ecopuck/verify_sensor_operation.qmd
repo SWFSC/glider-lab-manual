@@ -1,6 +1,3 @@
-<!-- Here is a basic, AI generated Quarto template that could be useful to build stardardized, version controlled Standard Operating Procedures -->
-
-<!-- Feel free to propose some changes! -->
 
 ---
 title: "ECOPuck Verify Sensor Operation"
@@ -20,19 +17,13 @@ number-sections: true
 
 **Last reviewed:** Pending
 
-## Measurement Principals and Sensor Description
-
-If this is a general SOP for the sensor, describe the sensor and measurement principals here. 
-
 ## Purpose
 
-Describe the purpose of this procedure.
+Performed pre-deployment to verify proper operation of each optical channel in the ECOPuck.
 
 ## Scope
 
-Describe when this procedure should be performed and
-which gliders, sensors, or hardware configurations
-it applies to.
+To be performed pre-deployment in addition to the SlocumS Functional Checkout Procedure. 
 
 ## Required Equipment
 
@@ -41,21 +32,10 @@ it applies to.
 - Protective Cap (Scattering and Turbidity)
 
 
-<!-- ## Prerequisites
-
-- [ ] Prerequisite 1
-- [ ] Prerequisite 2 -->
-
 ## Safety and Precautions
 
-<!-- Can add a cool graphic warning callout -->
 ::: {.callout-warning}
-This sensor uses an ultraviolet LED light source as the 370 nm FDOM excitation channel. Do not look directly at the UV LED when it is on. 
-:::
-
-<!-- Or cool graphic Important callout -->
-::: {.callout-important}
-Verify the configuration before proceeding.
+This sensor uses an ultraviolet LED light source for the 370 nm FDOM excitation channel. Do not look directly at the optical source when the sensor is powered on. 
 :::
 
 ## Procedure
@@ -72,7 +52,6 @@ Verify the configuration before proceeding.
 4. FIXME ... display `Raw Data` data collected by the sensor to view output of Wavelength and Signal measurements for the three (470 nm, 370 nm, and 700 nm) channels.
 
 <!-- TODO we will need to test which channel is where on the optical face -->
-
 
 ### Test Chlorophyll Channel (470 nm)
 
@@ -93,18 +72,6 @@ Verify the configuration before proceeding.
 2. Verify the Signal increases toward the maximum data value specified for the 700 nm channel.
 
 ### FIXME Stop recording data. 
-
-
-## Acceptance Criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-<!-- ## Troubleshooting
-
-| Symptom | Possible Cause | Corrective Action |
-|---------|----------------|-------------------|
-|         |                |                   | -->
 
 ## References
 

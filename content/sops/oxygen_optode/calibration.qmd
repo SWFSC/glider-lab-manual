@@ -11,8 +11,7 @@ number-sections: true
 
 **Status:** Draft
 
-<!-- TODO Verify model -->
-**Applicable equipment:** AAnderaa Oxygen Optode <4831>
+**Applicable equipment:** AAnderaa Oxygen Optode 4831
 
 **Procedure owner:** ESD Glider Lab
 
@@ -21,11 +20,11 @@ number-sections: true
 ## Purpose
 
 <!-- TODO link manual -->
-Calibration of the Aaderaa oxygen optode <4831> in accordance with procedures outlined in the factory user manual. 
+Calibration of the Aaderaa oxygen optode 4831 in accordance with procedures outlined in the factory user manual. 
 
 ## Scope
 
-Performed annually on regular operational schedule or after replacing . 
+Performed annually on regular operational schedule or after replacing sensing foil. 
 
 ## Required Equipment
 
@@ -37,11 +36,6 @@ Performed annually on regular operational schedule or after replacing .
 
 - Sensor Cable 3855 (RS232)
 
-- Equipment
-- Tools
-- Software
-- Reference documentation
-
 ## Prerequisites
 
 - [ ] Optode submerged for at least 24-48 hours. 
@@ -49,33 +43,14 @@ Performed annually on regular operational schedule or after replacing .
 
 ## Safety and Precautions
 
-<!-- Can add a cool graphic warning callout -->
-::: {.callout-warning}
-Describe any precautions necessary to prevent
-personnel injury or equipment damage.
-:::
-
-<!-- Or cool graphic Important callout -->
 ::: {.callout-important}
 Optode should be submerged into water at least 24-48 hours prior to calibration to ensure the highest accuracy. Drying of the optode could produce up to 2% measurement bias. 
 :::
 
 ## Procedure
 
-<!-- More Callouts! Can add notes or tips -->
-<!-- ::: {.callout-note}
-Note that there are five types of callouts, including:
-`note`, `warning`, `important`, `tip`, and `caution`.
-:::
-
-::: {.callout-tip}
-## Tip with Title
-
-This is an example of a callout with a title.
-::: -->
-
 <!-- TODO consider this with the calibration, methods, would be necessary to submerge? Talk directly to the sensor bipass glider-->
-### *Remove Sensor from the Glider*
+### TODO *Remove Sensor from the Glider*
 
 ### Preparation
 
@@ -156,7 +131,6 @@ Save
 For maximum accuracy, use the actual atmospheric pressure and do not compensate the air pressure for height above sea level (do not use the sea-level-corrected pressure reported by weather app).
 :::
 
-
 4. Submerge the Optode in the Na2SO3 zero oxygen solution. Make sure that the sensing foil is free from air bubbles. Wait until both the temperature and the phase measurements have stabilized.
 
 5. Enter the `Do CollectCalDataZero` command to store calibration values. The save command is automatically performed:
@@ -178,21 +152,6 @@ Do Calibrate
 2. Verify that the sensor measures close to 100% oxygen saturation at sea level in dry air.
 
 3. Place the sensor back into the zero oxyen solution and verify that the reading drops to zero. 
-
-
-<!-- Can also add a troubleshooting drop down callout -->
-::: {.callout-note collapse="true"}
-## Troubleshooting
-
-Additional troubleshooting instructions.
-:::
-
-
-## Acceptance Criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
 
 ## References
 

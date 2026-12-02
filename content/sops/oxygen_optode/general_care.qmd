@@ -14,8 +14,7 @@ number-sections: true
 
 **Status:** Draft
 
-<!-- TODO Verify model -->
-**Applicable equipment:** AAnderaa Oxygen Optode <4831>
+**Applicable equipment:** AAnderaa Oxygen Optode 4831
 
 **Procedure owner:** ESD Glider Lab
 
@@ -23,7 +22,6 @@ number-sections: true
 
 ## Purpose
 
-<!-- TODO link manual (latest version?) -->
 Outlines proper maintenance and storage procedures in accordance with the factory user manual.
 
 ## Scope
@@ -42,21 +40,6 @@ The sensing foil should be wetted at least 48 hours prior to deployment or calib
 Swelling of the wet foil in a sample influences the response time of the optode and in turn the oxygen saturation measurement. 
 :::
 
-<!-- ## Required Equipment
-
-- Equipment
-- Tools
-- Software
-- Reference documentation -->
-
-
-<!-- ## Safety and Precautions
-
-::: {.callout-warning}
-Describe any precautions necessary to prevent
-personnel injury or equipment damage.
-::: -->
-
 ## Measurement Principals and Sensor Description
 
 Oxygen optodes measure the level of oxygen saturation in a seawater sample using a method called dynamic flourescence quenching. A flourescent indicator, or luminophore, absorbs a photon from a higher energy (blue) light source and enters an excited state. After some time, the flourescent indicator will emit a lower energy (red) photon and return to its initial state. The presence of oxygen molecules, however, speeds this process up as oxygen molecuels collide with and quench the flourescent indicator.
@@ -67,6 +50,12 @@ As the foil is excited by modulated blue light, the optode measures the phase sh
 
 The optode determines the partial pressure from the measured phase shift using a series of polynomials that include the calibrated phase and temperature. The absolute oxygen concentration in μM (micromolar) is then determined as a function of the oxygen saturation that is dependent on the temperature and salinity of the sample. 
 
+## Required Equipment
+
+- Nylon Brush
+- Rubber Protection Cap
+- Natural Sponge
+- Kimwipe
 
 ## Sensor Care
 
@@ -80,7 +69,8 @@ Cleaning should be performed with caution in all cases to avoid damaging the pro
 
 - Use a nylon brush and clean freshwater to clean the optode housing.
 
-- Use a wet cloth to carefully clean the sensing foil.
+<!-- Kimwipe -->
+- Use a soft, non-abbrasive wet cloth to carefully clean the sensing foil.
 
 - Calcareous fouling may be removed using a week acid (7% vinegar)
 

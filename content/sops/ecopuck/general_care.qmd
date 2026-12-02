@@ -19,12 +19,11 @@ number-sections: true
 
 ## Purpose
 
+Outlines proper maintenance and storage procedures in accordance with the factory user manual in addition to the theory of operation. 
 
 ## Scope
 
-Describe when this procedure should be performed and
-which gliders, sensors, or hardware configurations
-it applies to.
+Pre-deployment, post-recovery, and in-lab storage. 
 
 ## Measurement Principals and Sensor Description
 
@@ -43,79 +42,11 @@ Seabird now uses FDOM as primary terminology but they refer to the same thing.
 URI for NERC Vocabulary Server: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1312/
 
 
-
 ## Required Equipment
-
-- Equipment
-- Tools
-- Software
-- Reference documentation
-
-## Prerequisites
-
-- [ ] Prerequisite 1
-- [ ] Prerequisite 2
 
 ## Safety and Precautions
 
-<!-- Can add a cool graphic warning callout -->
-::: {.callout-warning}
-Describe any precautions necessary to prevent
-personnel injury or equipment damage.
-:::
-
-<!-- Or cool graphic Important callout -->
-::: {.callout-important}
-Verify the configuration before proceeding.
-:::
-
 ## Procedure
-
-<!-- More Callouts! Can add notes or tips -->
-::: {.callout-note}
-Note that there are five types of callouts, including:
-`note`, `warning`, `important`, `tip`, and `caution`.
-:::
-
-::: {.callout-tip}
-## Tip with Title
-
-This is an example of a callout with a title.
-:::
-
-### Preparation
-
-1. First step.
-2. Second step.
-3. Third step.
-
-### Configuration
-
-Describe the configuration process.
-
-### Testing and Verification
-
-Describe how to verify successful completion
-of the procedure.
-
-<!-- Can also add a troubleshooting drop down callout -->
-::: {.callout-note collapse="true"}
-## Troubleshooting
-
-Additional troubleshooting instructions.
-:::
-
-
-## Acceptance Criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Troubleshooting
-
-| Symptom | Possible Cause | Corrective Action |
-|---------|----------------|-------------------|
-|         |                |                   |
 
 ## References
 
