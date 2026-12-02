@@ -5,7 +5,7 @@
 ---
 title: "ECOPuck Verify Sensor Operation"
 author: "ESD Glider Lab"
-date: "2026-11-24"
+date: "2026-12-01"
 date-modified: last-modified
 toc: true
 toc-depth: 3
