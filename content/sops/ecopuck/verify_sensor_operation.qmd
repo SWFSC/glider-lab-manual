@@ -14,7 +14,7 @@ number-sections: true
 
 **Status:** Draft
 
-**Applicable equipment:** Slocum G3
+**Applicable equipment:** Wetlabs ECOPuck FLBBCDSLC
 
 **Procedure owner:** ESD Glider Lab
 
@@ -36,22 +36,21 @@ it applies to.
 
 ## Required Equipment
 
-- Equipment
-- Tools
-- Software
-- Reference documentation
+- Orange Fluorescent Stick (Chlorophyll)
+- Blue Fluorescent Stick (FDOM)
+- Protective Cap (Scattering and Turbidity)
 
-## Prerequisites
+
+<!-- ## Prerequisites
 
 - [ ] Prerequisite 1
-- [ ] Prerequisite 2
+- [ ] Prerequisite 2 -->
 
 ## Safety and Precautions
 
 <!-- Can add a cool graphic warning callout -->
 ::: {.callout-warning}
-Describe any precautions necessary to prevent
-personnel injury or equipment damage.
+This sensor uses an ultraviolet LED light source as the 370 nm FDOM excitation channel. Do not look directly at the UV LED when it is on. 
 :::
 
 <!-- Or cool graphic Important callout -->
@@ -61,39 +60,39 @@ Verify the configuration before proceeding.
 
 ## Procedure
 
-<!-- More Callouts! Can add notes or tips -->
-::: {.callout-note}
-Note that there are five types of callouts, including:
-`note`, `warning`, `important`, `tip`, and `caution`.
-:::
-
-::: {.callout-tip}
-## Tip with Title
-
-This is an example of a callout with a title.
-:::
-
 ### Preparation
 
-1. First step.
-2. Second step.
-3. Third step.
+<!-- TODO Edit prepartion steps-->
+1. FIXME Power on the glider and establish science comms. 
 
-### Configuration
+2. TODO ... 
 
-Describe the configuration process.
+3. Find and record the maximum data values for each of the three (470 nm, 370 nm, and 700 nm) channels.
 
-### Testing and Verification
+4. FIXME ... display `Raw Data` data collected by the sensor to view output of Wavelength and Signal measurements for the three (470 nm, 370 nm, and 700 nm) channels.
 
-Describe how to verify successful completion
-of the procedure.
+<!-- TODO we will need to test which channel is where on the optical face -->
 
-<!-- Can also add a troubleshooting drop down callout -->
-::: {.callout-note collapse="true"}
-## Troubleshooting
 
-Additional troubleshooting instructions.
-:::
+### Test Chlorophyll Channel (470 nm)
+
+1. Hold the *orange* flourescent stick 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 470 nm channel.
+
+### Test FDOM Channel (370 nm)
+
+1. Hold the *blue* flourescent stick 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 370 nm channel.
+
+### Test Scattering/ Turbidity Channel (700 nm)
+
+1. Hold the protective cap 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 700 nm channel.
+
+### FIXME Stop recording data. 
 
 
 ## Acceptance Criteria
@@ -101,16 +100,14 @@ Additional troubleshooting instructions.
 - [ ] Criterion 1
 - [ ] Criterion 2
 
-## Troubleshooting
+<!-- ## Troubleshooting
 
 | Symptom | Possible Cause | Corrective Action |
 |---------|----------------|-------------------|
-|         |                |                   |
+|         |                |                   | -->
 
 ## References
 
-- Manufacturer documentation
-- Related lab SOPs
 
 ## Revision History
 
