@@ -1,6 +1,3 @@
-<!-- Here is a basic, AI generated Quarto template that could be useful to build stardardized, version controlled Standard Operating Procedures -->
-
-<!-- Feel free to propose some changes! -->
 
 ---
 title: "ECOPuck General Care"
@@ -22,7 +19,6 @@ number-sections: true
 
 ## Purpose
 
-Describe the purpose of this procedure.
 
 ## Scope
 
@@ -123,8 +119,9 @@ Additional troubleshooting instructions.
 
 ## References
 
-- Manufacturer documentation
-- Related lab SOPs
+- [ECOPuck User Manual 2017](https://drive.google.com/file/d/1-qq2GU-LoJZYq1lxHMppllWFkgy4y70d/view?usp=drive_link){target="_blank"}
+
+- [FLBBCD-SLC NERC Vocabulary Server](https://vocab.nerc.ac.uk/collection/L22/current/TOOL1312/) 
 
 ## Revision History
 

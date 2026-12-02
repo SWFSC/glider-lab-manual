@@ -149,8 +149,7 @@ where:
 
 ## References
 
-<!-- TODO link factory manual -->
-- Manufacturer documentation
+- [Oxygen Optode Manual 2017](https://drive.google.com/file/d/1-etHx8dsXKcp6XoSZG9PtV2HXbDQHTbv/view?usp=drive_link){target="_blank"}
 
 ## Revision History
 

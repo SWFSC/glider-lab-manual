@@ -108,6 +108,8 @@ Verify the configuration before proceeding.
 
 ## References
 
+- [ECOPuck User Manual 2017](https://drive.google.com/file/d/1-qq2GU-LoJZYq1lxHMppllWFkgy4y70d/view?usp=drive_link){target="_blank"}
+
 
 ## Revision History
 
