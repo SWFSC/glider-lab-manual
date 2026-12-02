@@ -1,0 +1,165 @@
+
+---
+title: "Oxygen Optode Calibration"
+author: "ESD Glider Lab"
+date: "2026-11-25"
+date-modified: last-modified
+toc: true
+toc-depth: 3
+number-sections: true
+---
+
+**Status:** Draft
+
+**Applicable equipment:** AAnderaa Oxygen Optode 4831
+
+**Procedure owner:** ESD Glider Lab
+
+**Last reviewed:** Pending
+
+## Purpose
+
+<!-- TODO link manual -->
+Calibration of the Aaderaa oxygen optode 4831 in accordance with procedures outlined in the factory user manual. 
+
+## Scope
+
+Performed annually on regular operational schedule or after replacing sensing foil. 
+
+## Required Equipment
+
+- 2 500 ml beakers
+- Aquarium bubbler with air stone
+- Sodum Sulphite (Na2SO3) (*5 grams in 500ml for soln*)
+- Thermometer (*Can use Fluke Multimeter*)
+- Barometer
+
+- Sensor Cable 3855 (RS232)
+
+## Prerequisites
+
+- [ ] Optode submerged for at least 24-48 hours. 
+
+
+## Safety and Precautions
+
+::: {.callout-important}
+Optode should be submerged into water at least 24-48 hours prior to calibration to ensure the highest accuracy. Drying of the optode could produce up to 2% measurement bias. 
+:::
+
+## Procedure
+
+<!-- TODO consider this with the calibration, methods, would be necessary to submerge? Talk directly to the sensor bipass glider-->
+### TODO *Remove Sensor from the Glider*
+
+### Preparation
+
+1. Fill one 500ml beaker with freshwater and begin aerating with aquarium bubbler. Allow temperature to stabilize (*might take hours*).
+
+2. In the second beaker, prepare a zero oxygen solution by dissolving 5 grams sodium sulphite (Na2SO3) in 500ml of freshwater.
+
+3. Connect the optode to a computer using Sensor Cable 3855 (RS232).
+
+4. Start a new Tera Term session with the following com port configuration: 
+
+| Parameter    | Setting  |
+|--------------|----------|
+| Baud rate    | 9600     |
+| Data bits    | 8        |
+| Stop bits    | 1        |
+| Parity       | None     |
+| Flow control | Xon/Xoff |
+
+::: {.callout-note}
+*If using Tera Term Pro* After setting up the com port according to the settings above please select `Terminal` in the `Set up` menu and click `Local echo`. Also select `CR+LF` for both `Receive` and `Transmit` under `New line`. 
+:::
+
+<!--FIXME ?? Big callout here, consider breaking up -->
+::: {.callout-important}
+## If calibrating after a foil replacement, update the foil coefficients.
+
+Control, and if necessary update, the FoilID, FoilCoefA, FoilCoefB, FoilPolyDegT, FoilPolyDegO properties accordingly to the Calibration Certificate for the sensing foil in use (refer CHAPTER 5 for communication with the sensor).
+
+**Example of changing foil coefficients:**
+
+```text
+Set Passkey(1000)
+Set FoilID(1707)
+Set FoilCoefA(1.71404376E-04,3.04290906E-04,-6.39414910E-02,5.14270106E+00,-2.84638794E-02,3.88090809E-05,-1.92200149E+02,1.66135018E+00,-5.18448297E-03,1.22642972E-05,2.89178945E+03,-3.48247963E+01,2.03067907E-01,-1.72740886E-03)
+Set FoilCoefB(1.23230336E-05,0,0,0,0,0,0,0,0,0,0,0,0,0)
+Set FoilPolyDegT(1,0,0,0,1,2,0,1,2,3,0,1,2,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0)
+Set FoilPolyDegO(3,4,3,2,2,2,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
+Save
+```
+
+Type `Get All` to verify the new coefficients.
+Script files for entering the foil coefficients via text terminal programs will be available from the factory.
+:::
+
+### Calibration
+
+<!-- NOTE the following text is verbatim from the user manual -->
+
+1. Submerge the Optode into the aerated water. Set the `Interval` property to e.g. 30 seconds. Enter the `save` command and wait until both the temperature and the phase measurements have stabilized:
+
+```text
+Set Passkey(1000)
+Set Interval(30)
+Save
+```
+
+2. Store calibration values by typing: 
+
+```text
+Set Passkey(1000)
+Do CollectCalDataSat
+```
+
+::: {.callout-note}
+The `save` command is automatically performed when you type `Do CollectCalDataSat`. 
+:::
+
+3. Record the barometric pressure in hPa at the site. Set the `CalDataAPress` property to the actual air pressure in hPa at the site:
+
+```text
+Set Passkey(1000)
+Set CalDataAPress (..)
+Save
+```
+
+::: {.callout-warning}
+For maximum accuracy, use the actual atmospheric pressure and do not compensate the air pressure for height above sea level (do not use the sea-level-corrected pressure reported by weather app).
+:::
+
+4. Submerge the Optode in the Na2SO3 zero oxygen solution. Make sure that the sensing foil is free from air bubbles. Wait until both the temperature and the phase measurements have stabilized.
+
+5. Enter the `Do CollectCalDataZero` command to store calibration values. The save command is automatically performed:
+```text
+Set Passkey(1000)
+Do CollectCalDataZero
+```
+
+6. Enter the `Do Calibrate` command to effectuate the new calibration and store the new coefficients in the sensor memory. The save command is automatically performed.
+```text
+Set Passkey(1000)
+Do Calibrate
+```
+
+### Testing and Verification
+
+1. Take the sensor up into the air and rinse off. Flush the sensor well to remove all of the Zero Oxygen water to avoid cross contamination between samples. 
+
+2. Verify that the sensor measures close to 100% oxygen saturation at sea level in dry air.
+
+3. Place the sensor back into the zero oxyen solution and verify that the reading drops to zero. 
+
+## References
+
+<!-- TODO update to most recent manual? Revisions don't seem to be helpful, though. -->
+- [Oxygen Optode Manual 2017](https://drive.google.com/file/d/1-etHx8dsXKcp6XoSZG9PtV2HXbDQHTbv/view?usp=drive_link){target="_blank"}
+
+## Revision History
+
+| Revision | Date | Author | Description |
+|----------|------|--------|-------------|
+| 0.1 | 2026-11-24 | | Initial draft |

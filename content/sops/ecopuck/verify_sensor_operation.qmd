@@ -1,0 +1,85 @@
+
+---
+title: "ECOPuck Verify Sensor Operation"
+author: "ESD Glider Lab"
+date: "2026-12-01"
+date-modified: last-modified
+toc: true
+toc-depth: 3
+number-sections: true
+---
+
+**Status:** Draft
+
+**Applicable equipment:** Wetlabs ECOPuck FLBBCDSLC
+
+**Procedure owner:** ESD Glider Lab
+
+**Last reviewed:** Pending
+
+## Purpose
+
+Performed pre-deployment to verify proper operation of each optical channel in the ECOPuck.
+
+## Scope
+
+To be performed pre-deployment in addition to the SlocumS Functional Checkout Procedure. 
+
+## Required Equipment
+
+- Orange Fluorescent Stick (Chlorophyll)
+- Blue Fluorescent Stick (FDOM)
+- Protective Cap (Scattering and Turbidity)
+
+
+## Safety and Precautions
+
+::: {.callout-warning}
+This sensor uses an ultraviolet LED light source for the 370 nm FDOM excitation channel. Do not look directly at the optical source when the sensor is powered on. 
+:::
+
+## Procedure
+
+### Preparation
+
+<!-- TODO Edit prepartion steps-->
+1. FIXME Power on the glider and establish science comms. 
+
+2. TODO ... 
+
+3. Find and record the maximum data values for each of the three (470 nm, 370 nm, and 700 nm) channels.
+
+4. FIXME ... display `Raw Data` data collected by the sensor to view output of Wavelength and Signal measurements for the three (470 nm, 370 nm, and 700 nm) channels.
+
+<!-- TODO we will need to test which channel is where on the optical face -->
+
+### Test Chlorophyll Channel (470 nm)
+
+1. Hold the *orange* flourescent stick 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 470 nm channel.
+
+### Test FDOM Channel (370 nm)
+
+1. Hold the *blue* flourescent stick 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 370 nm channel.
+
+### Test Scattering/ Turbidity Channel (700 nm)
+
+1. Hold the protective cap 1-4cm away from the optical face of the sensor. 
+
+2. Verify the Signal increases toward the maximum data value specified for the 700 nm channel.
+
+### FIXME Stop recording data. 
+
+## References
+
+- [ECOPuck User Manual 2017](https://drive.google.com/file/d/1-qq2GU-LoJZYq1lxHMppllWFkgy4y70d/view?usp=drive_link){target="_blank"}
+
+
+## Revision History
+
+| Revision | Date | Author | Description |
+|----------|------|--------|-------------|
+| 0.1 | 2026-11-24 | | Initial draft |

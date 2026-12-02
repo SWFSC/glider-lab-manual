@@ -1,0 +1,61 @@
+
+---
+title: "ECOPuck General Care"
+author: "ESD Glider Lab"
+date: "2026-12-01"
+date-modified: last-modified
+toc: true
+toc-depth: 3
+number-sections: true
+---
+
+**Status:** Draft
+
+**Applicable equipment:** Wetlabs ECOPuck FLBBCDSLC
+
+**Procedure owner:** ESD Glider Lab
+
+**Last reviewed:** Pending
+
+## Purpose
+
+Outlines proper maintenance and storage procedures in accordance with the factory user manual in addition to the theory of operation. 
+
+## Scope
+
+Pre-deployment, post-recovery, and in-lab storage. 
+
+## Measurement Principals and Sensor Description
+
+Model (Found in SN Prefix): FLBBCDSLC
+NOTE wavelength (excitation wavelength nm / emission wavelength nm)
+- "FL" Clorophyll fluorescence: (470 nm /695 nm)
+- "BB" Optical Backscatter (Turbidity?): (700 nm/ 700 nm)
+- "CD" Colored Dissolved Organic Matter (CDOM)/ Fluorescent Dissolved Organic Matter (FDOM): (370 nm/ 460 nm) 
+
+::: {.callout-note}
+Seabird now uses FDOM as primary terminology but they refer to the same thing.
+:::
+
+- "SLC" Slocum glider integration
+
+URI for NERC Vocabulary Server: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1312/
+
+
+## Required Equipment
+
+## Safety and Precautions
+
+## Procedure
+
+## References
+
+- [ECOPuck User Manual 2017](https://drive.google.com/file/d/1-qq2GU-LoJZYq1lxHMppllWFkgy4y70d/view?usp=drive_link){target="_blank"}
+
+- [FLBBCD-SLC NERC Vocabulary Server](https://vocab.nerc.ac.uk/collection/L22/current/TOOL1312/) 
+
+## Revision History
+
+| Revision | Date | Author | Description |
+|----------|------|--------|-------------|
+| 0.1 | 2026-11-24 | | Initial draft |
