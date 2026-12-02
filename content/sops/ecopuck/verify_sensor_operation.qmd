@@ -3,7 +3,7 @@
 <!-- Feel free to propose some changes! -->
 
 ---
-title: "Standard Operating Procedure Title"
+title: "ECOPuck Verify Sensor Operation"
 author: "ESD Glider Lab"
 date: "2026-11-24"
 date-modified: last-modified

@@ -3,7 +3,7 @@
 <!-- Feel free to propose some changes! -->
 
 ---
-title: "Standard Operating Procedure Title"
+title: "ECOPuck General Care"
 author: "ESD Glider Lab"
 date: "2026-11-24"
 date-modified: last-modified
@@ -14,7 +14,7 @@ number-sections: true
 
 **Status:** Draft
 
-**Applicable equipment:** Wetlabs ECOPuck Fluoremeter
+**Applicable equipment:** Wetlabs ECOPuck FLBBCDSLC
 
 **Procedure owner:** ESD Glider Lab
 
