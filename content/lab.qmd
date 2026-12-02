@@ -32,7 +32,9 @@ This page contains various procedures and resources for glider lab members, incl
 
 [How Jen deploys a glider](https://docs.google.com/document/d/1nHKAF2F_UOV8gzQ825N7KCo8QvZ-3XBhDxQDVqCU6Po/edit?usp=sharing){target="_blank"}
 
-[Steps for deploying a glider]https://docs.google.com/document/d/1uKzouLpEYnxL556pkscMwcALZTEX3Y5W0vupmwEt3lE/edit?usp=sharing){target="_blank"}
+[Steps for deploying a glider](https://docs.google.com/document/d/1uKzouLpEYnxL556pkscMwcALZTEX3Y5W0vupmwEt3lE/edit?usp=sharing){target="_blank"}
+
+      [Water Flight Test](https://docs.google.com/spreadsheets/d/12Vtfnnt6BfMoN_RlWSWDl1Pvq5E6Wgtz/edit?gid=365797006#gid=365797006)
 
 [How Pilots recover a glider](https://docs.google.com/document/d/1uKzouLpEYnxL556pkscMwcALZTEX3Y5W0vupmwEt3lE/edit?tab=t.0)
 
