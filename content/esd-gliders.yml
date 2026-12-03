@@ -151,7 +151,7 @@
   Deployment_Name: amlr01-20211121
   report_link: ''
   ERDDAP_link: ''
-  gcp_link_out_data: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2021/amlr01-20211121'>products</a>
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2021/amlr01-20211121'>aa</a>
   gcp_link_in_imagery: ''
 - Glider: AMLR05
@@ -163,7 +163,7 @@
   Deployment_Name: amlr05-20211124
   report_link: ''
   ERDDAP_link: ''
-  gcp_link_out_data: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2021/amlr05-20211124'>products</a>
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2021/amlr05-20211124'>aa</a>
   gcp_link_in_imagery: ''
 - Glider: AMLR03
@@ -177,7 +177,7 @@
   ERDDAP_link: ''
   gcp_link_out_data: ''
   gcp_link_in_aa: ''
-  gcp_link_in_imagery: ''
+  gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2022/amlr03-20220307'>images</a>
 - Glider: AMLR03
   Start: '2022-04-25'
   End: '2022-04-29'
@@ -189,7 +189,7 @@
   ERDDAP_link: ''
   gcp_link_out_data: ''
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2022/amlr03-20220425'>aa</a>
-  gcp_link_in_imagery: ''
+  gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2022/amlr03-20220425'>images</a>
 - Glider: AMLR06
   Start: '2022-04-25'
   End: '2022-04-29'
@@ -201,7 +201,7 @@
   ERDDAP_link: ''
   gcp_link_out_data: ''
   gcp_link_in_aa: ''
-  gcp_link_in_imagery: ''
+  gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2022/amlr06-20220425'>images</a>
 - Glider: AMLR08
   Start: '2022-05-04'
   End: '2022-05-04'
@@ -225,7 +225,7 @@
   ERDDAP_link: ''
   gcp_link_out_data: ''
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2022/amlr03-20220513'>aa</a>
-  gcp_link_in_imagery: ''
+  gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2022/amlr03-20220513'>images</a>
 - Glider: AMLR08
   Start: '2022-05-13'
   End: '2022-05-16'
@@ -271,7 +271,7 @@
   Deployment_Name: amlr04-20221205
   report_link: ''
   ERDDAP_link: ''
-  gcp_link_out_data: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2022/amlr04-20221205'>products</a>
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2022/amlr04-20221205'>aa</a>
   gcp_link_in_imagery: ''
 - Glider: AMLR06
@@ -283,7 +283,7 @@
   Deployment_Name: amlr06-20221205
   report_link: ''
   ERDDAP_link: ''
-  gcp_link_out_data: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2022/amlr06-20221205'>products</a>
   gcp_link_in_aa: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-active-acoustics-data-in/2022/amlr06-20221205'>aa</a>
   gcp_link_in_imagery: ''
 - Glider: AMLR03
@@ -636,7 +636,7 @@
   gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2026/calanus-20261007'>images</a>
 - Glider: chovy
   Start: '2026-10-25'
-  End: ''
+  End: '2026-11-20'
   Project: ENSO 26/27
   Region: CCE
   Sensors: CTD, Ecopuck, Optode, Shadowgraph-v3
@@ -645,7 +645,7 @@
   ERDDAP_link: <a href='https://gliders.ioos.us/erddap/tabledap/chovy-20261025T1721.html'>IOOS</a>
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/chovy-20261025'>products</a>
   gcp_link_in_aa: ''
-  gcp_link_in_imagery: ''
+  gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2026/chovy-20261025'>images</a>
 - Glider: stenella
   Start: '2026-11-03'
   End: ''
@@ -656,5 +656,29 @@
   report_link: ''
   ERDDAP_link: <a href='https://gliders.ioos.us/erddap/tabledap/stenella-20261103T1958.html'>IOOS</a>
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/stenella-20261103'>products</a>
+  gcp_link_in_aa: ''
+  gcp_link_in_imagery: ''
+- Glider: AMLR08
+  Start: '2026-11-19'
+  End: ''
+  Project: FREEBYRD
+  Region: Antarctic
+  Sensors: CTD, Ecopuck, Optode, Nortek
+  Deployment_Name: amlr08-20261119
+  report_link: ''
+  ERDDAP_link: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/amlr08-20261119'>products</a>
+  gcp_link_in_aa: ''
+  gcp_link_in_imagery: ''
+- Glider: AMLR06
+  Start: '2026-11-21'
+  End: ''
+  Project: FREEBYRD
+  Region: Antarctic
+  Sensors: CTD, Ecopuck, Optode, Nortek, Glidercam
+  Deployment_Name: amlr06-20261121
+  report_link: ''
+  ERDDAP_link: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/amlr06-20261121'>products</a>
   gcp_link_in_aa: ''
   gcp_link_in_imagery: ''
