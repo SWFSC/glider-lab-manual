@@ -666,7 +666,7 @@
   Sensors: CTD, Ecopuck, Optode, Nortek
   Deployment_Name: amlr08-20261119
   report_link: ''
-  ERDDAP_link: ''
+  ERDDAP_link: <a href='https://gliders.ioos.us/erddap/tabledap/amlr08-20261119T2159.html'>IOOS</a>
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/amlr08-20261119'>products</a>
   gcp_link_in_aa: ''
   gcp_link_in_imagery: ''
@@ -678,7 +678,19 @@
   Sensors: CTD, Ecopuck, Optode, Nortek, Glidercam
   Deployment_Name: amlr06-20261121
   report_link: ''
-  ERDDAP_link: ''
+  ERDDAP_link: <a href='https://gliders.ioos.us/erddap/tabledap/amlr06-20261121T1403.html'>IOOS</a>
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/amlr06-20261121'>products</a>
+  gcp_link_in_aa: ''
+  gcp_link_in_imagery: ''
+- Glider: chovy
+  Start: '2026-12-03'
+  End: ''
+  Project: ENSO 26/27
+  Region: CCE
+  Sensors: CTD, Ecopuck, Optode, Shadowgraph-v3
+  Deployment_Name: chovy-20261203
+  report_link: ''
+  ERDDAP_link: ''
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/chovy-20261203'>products</a>
   gcp_link_in_aa: ''
   gcp_link_in_imagery: ''
