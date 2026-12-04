@@ -690,7 +690,7 @@
   Sensors: CTD, Ecopuck, Optode, Shadowgraph-v3
   Deployment_Name: chovy-20261203
   report_link: ''
-  ERDDAP_link: ''
+  ERDDAP_link: <a href='https://gliders.ioos.us/erddap/tabledap/chovy-20261203T1450.html'>IOOS</a>
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/chovy-20261203'>products</a>
   gcp_link_in_aa: ''
   gcp_link_in_imagery: ''
