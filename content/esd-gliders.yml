@@ -648,7 +648,7 @@
   gcp_link_in_imagery: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in/2026/chovy-20261025'>images</a>
 - Glider: stenella
   Start: '2026-11-03'
-  End: ''
+  End: '2026-12-07'
   Project: ENSO 26/27
   Region: CCE
   Sensors: CTD, Ecopuck, Optode, Shadowgraph-v3
