@@ -694,3 +694,15 @@
   gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/chovy-20261203'>products</a>
   gcp_link_in_aa: ''
   gcp_link_in_imagery: ''
+- Glider: calanus
+  Start: '2026-12-07'
+  End: ''
+  Project: ENSO 26/27
+  Region: CCE
+  Sensors: CTD, Ecopuck, Optode, Shadowgraph-v3
+  Deployment_Name: calanus-20261207
+  report_link: ''
+  ERDDAP_link: <a href='http://gliders.ioos.us/erddap/tabledap/calanus-20261207T2005.html'>IOOS</a>
+  gcp_link_out_data: <a href='https://console.cloud.google.com/storage/browser/swfscesd-glider-deployments-data-out/2026/calanus-20261207'>products</a>
+  gcp_link_in_aa: ''
+  gcp_link_in_imagery: ''
