@@ -10,7 +10,7 @@ As of 10/30/26, the majority of the glider fleet is using [Wassoc V3 shadowgraph
 
 ## Raw Imagery
 
-Once the gliders are recovered, the glidercam or shadowgraph directories and images are mounted/copied from the shadowgraph's internal storage to GCP using `rclone` as described in [Data Management](data-management.qmd) and the [transfer protocols Google Doc](https://docs.google.com/document/d/15WY6TqTpKeD9eRm6Y2qny7714sRGbMqrtcnfTreQTlU/edit?tab=t.0). Raw images and config files are uploaded to the [raw imagery bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). 
+Once the gliders are recovered, the glidercam or shadowgraph directories and images are mounted/copied from the shadowgraph's internal storage to GCP using `rclone` as described in [Data Management](data-management.qmd) and the [transfer protocols Google Doc](https://docs.google.com/document/d/15WY6TqTpKeD9eRm6Y2qny7714sRGbMqrtcnfTreQTlU/edit?tab=t.0). Raw images and config files are uploaded to the [raw imagery bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in).
 
 
 ## Imagery metadata
@@ -36,7 +36,7 @@ There are several ways to view raw or processed images:
 
 Gliders deployed with shadowgraph cameras can easily collect more than 1M images during a single deployment. Therefore, it is impractical to have humans review and annotate all these images by hand, and thus operationally these images must be processed using AI/ML methods. This section describes the current status of these methods, as well as anticipated future directions.
 
-There are three main steps to processing shadowgraph images; where and how these steps happen for ESD are further described below. 
+There are four main steps to processing shadowgraph images; where and how these steps happen for ESD are further described below. 
 
 ::: {layout-ncol=2}
 ![A typical shadowgraph image appears uniformly lit to the human eye](images/SG-V3-002-20261008-191831-518.png)
@@ -50,26 +50,30 @@ Looking forwards, these deployment-specific abnormalities pose a challenge to an
 
    ![Robust PCA, especially with higher lambdas (which is also less computationally expensive) produced promising results for isolating foreground "real" data from background deployment-long anomalies. However, running online rPCA on entire deployments may be prohibitively expensive, and unnecessary depending on the end goals](images/frame_08_comparison.png)
 
-2. **Segmentation (Currently skipped)**: Detect object masks and create regions of interest (ROIs; i.e., blobs or chips). As of 10/30/26, we are not conducting any kind of segmentation.  The current models we have developed are "detector" type models. We do occasionally now need to still view images and annotate "by hand" critters within the images. This is now being done using the VIAME software.<br><br>
+2. **Segmentation (Currently skipped)**: Segmentation creates object masks a.k.a regions of interest (ROIs, blobs, chips). As of 10/30/26, we are not conducting any kind of segmentation.  The current models we have developed are "detector" type models. We do occasionally now need to still view images and annotate "by hand" critters within the images. This is now being done using the VIAME software.<br><br>
 Future efforts may reintroduce segmentation and masking for the purpose of estimating critter sizes. 
 Since Shadowcam V3 has telecentric optics, size is directly proportional to the number of pixels an object occupies in the image.
-Orientation of the critter relative to the sensor will however affect the percieved size, so either (a) a model would need some form of understanding about
+Orientation of the critter relative to the sensor will affect percieved size, so either (a) a model would need some form of understanding about
 critter orientation, or (b) we would rely on the law of large numbers to converge towards some stable approximation of critter size across all possible orientations.
 Option (b) would be simpler to implement (we could use the bounding boxes from our detection models as prompts for (?a fine-tuned?) [SAM](https://segment-anything.metademolab.com/) and
 then simply count the pixels) but would not provide temporily high-resolution estimates of critter sizes.
-3. **Classification**: We currently use [RF-DETR](https://arxiv.org/abs/2511.09554) models for detection. 
-Trained biologist (Andy and Jen) provided the original annotations for these models which were then bootstrapped (many annotations were made with an older netharn Cascade R-CNN model and then reviewed and/or corrected). As of 10/30/26, we are using VIAME to train models on annotated data, and then review also is done via this software.
+3. **Detection and classification**: We currently use [RF-DETR](https://arxiv.org/abs/2511.09554) models for detection. 
+Trained biologists provided the original annotations for these models which were then bootstrapped (many annotations were automated with an older netharn Cascade R-CNN model and then reviewed/corrected by hand). As of 9/12/26, we are using VIAME to train RF-DETR models on annotated data. Model outputs are also reviewed via this software.
+4. **Inference at scale**: It is impractical to run our RF-DETR models in VIAME over entire deployments which can contain 1,000,000+ images. Models are therefore run in the
+Optics SI Airflow Composer environment using a custom container image and a custom `optics-pipeline-parallel` DAG tuned for the RF-DETR model and our specific data ingestion flows.
+
+## Workflow overview
 
 Note: the below images both show this same workflow, and thus are simply different ways of framing said workflow.
 
 ::: {.panel-tabset}
 
-## Workflow v1
+### Workflow v1
 
 ![Shadowgraph image processing workflow, v1](images/shadowgraph-image-processing-1.jpg)
 Shadowgraph image processing workflow, v1
 
-## Workflow v2
+### Workflow v2
 
 ![Shadowgraph image processing workflow, v2](images/shadowgraph-image-processing-2.jpg) 
 Shadowgraph image processing workflow, v2
