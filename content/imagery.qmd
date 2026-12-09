@@ -46,12 +46,19 @@ There are three main steps to processing shadowgraph images; where and how these
 
 1. **Preprocessing**: flat-fielding, masking, etc. Currently (10/30/26) we find that the Wassoc V3 cameras do not require pre-processing **for detection models**. There are, however, deployment-specific image abnormalities which are largely undetectable to the human eye.
 These abnormalities are optical patterns which persist throughout an entire deployment, typically due to either something being stuck on the lens, or something being not quite right with the complete optics package. For detector models, items stuck on the lens typically get marked "detritus", and optics abnormalities do not effect the overall model performance.<br><br>
-Looking forwards, these deployment-specific abnormalities pose a challenge to any models that look at images in their entirety. One possible solution is [online robust PCA with change point detection](https://arxiv.org/abs/1702.05698). Robust PCA yielded promising results on a sliding window with 50 images:
+Looking forwards, these deployment-specific abnormalities pose a challenge to any models that look at images in their entirety. One possible solution is [online robust PCA with change point detection](https://arxiv.org/abs/1702.05698) to isolate per-frame information from persistent background abnormalities. Robust PCA yielded promising results on a sliding window with 50 images:
 
-   ![Robust PCA, especially with higher lambdas (which is also less computationally expensive) produced promising results for isolating foreground "real" data from background deployment-long anomalies](images/frame_08_comparison.png)
+   ![Robust PCA, especially with higher lambdas (which is also less computationally expensive) produced promising results for isolating foreground "real" data from background deployment-long anomalies. However, running online rPCA on entire deployments may be prohibitively expensive, and unnecessary depending on the end goals](images/frame_08_comparison.png)
 
-2. **Segmentation**: Detect objects, and create regions of interest (ROIs; i.e., blobs or chips). This is done using the preprocessed image. As of 10/30/26, we not conducting any kind of segmentation.  The current models we have developed are "detector" type models and do not require segmentation.  However, we do occasionally now need to still view images and annotate "by hand" critters within the images. This is now being done using the VIAME software.
-3. **Classification**: Use a trained ML model to classify the ROIs. Have a trained biologist review and/or correct these predictions. As of 10/30/26, we are using VIAME to train models on annotated data, and then review also is done via this software.
+2. **Segmentation (Currently skipped)**: Detect object masks and create regions of interest (ROIs; i.e., blobs or chips). As of 10/30/26, we are not conducting any kind of segmentation.  The current models we have developed are "detector" type models. We do occasionally now need to still view images and annotate "by hand" critters within the images. This is now being done using the VIAME software.<br><br>
+Future efforts may reintroduce segmentation and masking for the purpose of estimating critter sizes. 
+Since Shadowcam V3 has telecentric optics, size is directly proportional to the number of pixels an object occupies in the image.
+Orientation of the critter relative to the sensor will however affect the percieved size, so either (a) a model would need some form of understanding about
+critter orientation, or (b) we would rely on the law of large numbers to converge towards some stable approximation of critter size across all possible orientations.
+Option (b) would be simpler to implement (we could use the bounding boxes from our detection models as prompts for (?a fine-tuned?) [SAM](https://segment-anything.metademolab.com/) and
+then simply count the pixels) but would not provide temporily high-resolution estimates of critter sizes.
+3. **Classification**: We currently use [RF-DETR](https://arxiv.org/abs/2511.09554) models for detection. 
+Trained biologist (Andy and Jen) provided the original annotations for these models which were then bootstrapped (many annotations were made with an older netharn Cascade R-CNN model and then reviewed and/or corrected). As of 10/30/26, we are using VIAME to train models on annotated data, and then review also is done via this software.
 
 Note: the below images both show this same workflow, and thus are simply different ways of framing said workflow.
 
@@ -70,6 +77,9 @@ Shadowgraph image processing workflow, v2
 :::
 <!-- https://docs.google.com/presentation/d/146TYKk_JGd-9ORrBDMe7uc5pssvGpIoNWCSZLD3YNFo/edit?usp=sharing 
 ![Shadowgraph image processing workflow, v1](images/shadowgraph-image-processing-1.jpg){width=80%}-->
+
+<details>
+<summary>Deprecated AMLR workflow</summary>
 
 ### Preprocessing and Segmentation
 
@@ -110,3 +120,5 @@ For information on how to run these models on a folder of ROIs, see [here](https
 - Work to tune and evaluate alternative segmentation algorithms, e.g. [https://github.com/paradom/Threshold-MSER](https://github.com/paradom/Threshold-MSER)
 
 - Tie in with Optics SI efforts, e.g. [https://github.com/sullichrosu/Njobvu-AI](https://github.com/sullichrosu/Njobvu-AI)
+
+</details>
