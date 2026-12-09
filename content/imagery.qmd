@@ -38,7 +38,18 @@ Gliders deployed with shadowgraph cameras can easily collect more than 1M images
 
 There are three main steps to processing shadowgraph images; where and how these steps happen for ESD are further described below. 
 
-1. **Preprocessing**: flat-fielding, masking, other processing as needed. Currently (10/30/26) we have found that the wassoc V3 cameras do not seem to require pre-processing in nearly every case.  Even slightly darker images are able to be analyzed.  The only time flat-fielding etc. might be more useful is if we get the dreaded "kidney bean" type abberations in the images, but we have not seen this so far with the Wassoc V# cameras.
+::: {layout-ncol=2}
+![A typical shadowgraph image appears uniformly lit to the human eye](images/SG-V3-002-20261008-191831-518.png)
+
+![When we boost contrast within the circle, we see that lighting is not as uniform as it seems](images/preview.png)
+:::
+
+1. **Preprocessing**: flat-fielding, masking, etc. Currently (10/30/26) we find that the Wassoc V3 cameras do not require pre-processing **for detection models**. There are, however, deployment-specific image abnormalities which are largely undetectable to the human eye.
+These abnormalities are optical patterns which persist throughout an entire deployment, typically due to either something being stuck on the lens, or something being not quite right with the complete optics package. For detector models, items stuck on the lens typically get marked "detritus", and optics abnormalities do not effect the overall model performance.<br><br>
+Looking forwards, these deployment-specific abnormalities pose a challenge to any models that look at images in their entirety. One possible solution is [online robust PCA with change point detection](https://arxiv.org/abs/1702.05698). Robust PCA yielded promising results on a sliding window with 50 images:
+
+   ![Robust PCA, especially with higher lambdas (which is also less computationally expensive) produced promising results for isolating foreground "real" data from background deployment-long anomalies](images/frame_08_comparison.png)
+
 2. **Segmentation**: Detect objects, and create regions of interest (ROIs; i.e., blobs or chips). This is done using the preprocessed image. As of 10/30/26, we not conducting any kind of segmentation.  The current models we have developed are "detector" type models and do not require segmentation.  However, we do occasionally now need to still view images and annotate "by hand" critters within the images. This is now being done using the VIAME software.
 3. **Classification**: Use a trained ML model to classify the ROIs. Have a trained biologist review and/or correct these predictions. As of 10/30/26, we are using VIAME to train models on annotated data, and then review also is done via this software.
 
