@@ -6,15 +6,21 @@ ESD gliders may be equipped with either a 'glidercam' or a 'shadowgraph' [camera
 
 **NOTE: Given personnel changes, this page is out of date. Contact [Jen Walsh](mailto:jen.walsh@noaa.gov) or [Sam Woodman](mailto:sam.woodman@noaa.gov) for latest image processing efforts, in particular through the Optics SI**
 
-Currently, the majority of the glider fleet is using Wassoc, V3 shadowgraphs (10/30/26).
+As of 10/30/26, the majority of the glider fleet is using [Wassoc V3 shadowgraphs](https://www.wassoc.com/products/shadowgraph-imaging-system).
 
 ## Raw Imagery
 
-Once the gliders are recovered, the glidercam or shadowgraph directories and images are copied from the memory cards and uploaded to GCP as described in [Data Management](data-management.qmd). Specifically, raw images and config files are uploaded to the raw imagery bucket. Image metadata files generated during the [base glider data processing](slocum-glider-data.qmd) are written to the deployment's 'metadata' folder within this bucket (see below for more details). 
-
-### Imagery metadata
+Once the gliders are recovered, the glidercam or shadowgraph directories and images are mounted/copied from the shadowgraph's internal storage to GCP using `rclone` as described in [Data Management](data-management.qmd) and the [transfer protocols Google Doc](https://docs.google.com/document/d/15WY6TqTpKeD9eRm6Y2qny7714sRGbMqrtcnfTreQTlU/edit?tab=t.0). Raw images and config files are uploaded to the [raw imagery bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). 
 
 
+## Imagery metadata
+
+Two metadata files are generated per deployment using the [`extract-image-metadata.py`](https://github.com/SWFSC/esdglider/blob/main/scripts/extract-image-metadata.py) script in the [`esdglider`](https://github.com/SWFSC/esdglider) repo: 
+
+- `glider-YYYYmmdd-deployment-metadata.json` contains specifics about the glider and camera used for the deployment, e.g. format (`PNG`), BodySerialNumber, Software, etc
+- `glider-YYYYmmdd-image-metadata.jsonl` contains an entry for every image from the deployment, with the image file name, directory name, and datetime stamp
+
+These files live in the [imagery metadata bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-metadata).
 
 ## Viewing Images
 
