@@ -2,87 +2,86 @@
 title: Imagery
 ---
 
-ESD gliders may be equipped with either a 'glidercam' or a 'shadowgraph' [camera](https://www.fisheries.noaa.gov/science-blog/fear-unknown-and-how-unknown-becomes-known-you-know). This page describes how the ESD manages and processes images post-collection.
+Ecosystem Science Division (ESD) gliders may be equipped with either a "glidercam" or a "shadowgraph" [camera](https://www.fisheries.noaa.gov/science-blog/fear-unknown-and-how-unknown-becomes-known-you-know). This page describes how ESD manages and processes images after collection.
 
-**NOTE: Given personnel changes, this page is out of date. Contact [Jen Walsh](mailto:jen.walsh@noaa.gov) or [Sam Woodman](mailto:sam.woodman@noaa.gov) for latest image processing efforts, in particular through the Optics SI**
+**Note: Due to personnel changes, this page is out of date. Contact [Jen Walsh](mailto:jen.walsh@noaa.gov) or [Sam Woodman](mailto:sam.woodman@noaa.gov) for the latest image processing efforts, particularly through the Optics Strategic Initiative (Optics SI).**
 
-Currently, the majority of the ESD glider fleet uses [V3 shadowgraph cameras](https://www.wassoc.com/products/shadowgraph-imaging-system) (Williamson & Associates, Inc., "Wassoc") for image collection (10/30/26).
+As of October 30, 2026, most of the ESD glider fleet uses [V3 shadowgraph cameras](https://www.wassoc.com/products/shadowgraph-imaging-system) (Williamson & Associates, Inc., or "Wassoc") for image collection.
 
 ## Raw Imagery
 
-Once gliders are recovered, glidercam or shadowgraph directories and images are mounted and copied from the shadowgraph's internal storage to GCP using `rclone` as described in [Data Management](data-management.qmd) and the [transfer protocols Google Doc](https://docs.google.com/document/d/15WY6TqTpKeD9eRm6Y2qny7714sRGbMqrtcnfTreQTlU/edit?tab=t.0). Raw images and camera configuration files are uploaded to the [raw imagery bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). Image metadata files generated during the [base glider data processing](slocum-glider-data.qmd) are written to the deployment's 'metadata' folder within this bucket (see below for more details). 
+Once gliders are recovered, glidercam or shadowgraph directories and images are mounted and copied from the camera's internal storage to Google Cloud Platform (GCP) using `rclone`, as described in [Data Management](data-management.qmd) and the [transfer protocols Google Doc](https://docs.google.com/document/d/15WY6TqTpKeD9eRm6Y2qny7714sRGbMqrtcnfTreQTlU/edit?tab=t.0). Raw images and camera configuration files are uploaded to the [raw imagery bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). Image metadata files generated during [base glider data processing](slocum-glider-data.qmd) are written to the deployment's `metadata` folder within this bucket (see [Imagery Metadata](#imagery-metadata) for details).
 
-## Imagery metadata
+## Imagery Metadata
 
-Two metadata files are generated per deployment using the [`extract-image-metadata.py`](https://github.com/SWFSC/esdglider/blob/main/scripts/extract-image-metadata.py) script in the [`esdglider`](https://github.com/SWFSC/esdglider) repo: 
+Two metadata files are generated per deployment using the [`extract-image-metadata.py`](https://github.com/SWFSC/esdglider/blob/main/scripts/extract-image-metadata.py) script in the [`esdglider`](https://github.com/SWFSC/esdglider) repository:
 
-- `glider-YYYYmmdd-deployment-metadata.json` contains specifics about the glider and camera used for the deployment, e.g. format (`PNG`), BodySerialNumber, Software, etc
-- `glider-YYYYmmdd-image-metadata.jsonl` contains an entry for every image from the deployment, with the image file name, directory name, and datetime stamp
+- `glider-YYYYmmdd-deployment-metadata.json` contains specifics about the glider and camera used for the deployment, such as image format (`PNG`), `BodySerialNumber`, and `Software`.
+- `glider-YYYYmmdd-image-metadata.jsonl` contains an entry for every image from the deployment, including the image filename, directory name, and datetime stamp.
 
 These files are stored in the [imagery metadata bucket](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-metadata).
 
 ## Viewing Images
 
-Raw or processed images can be viewed multiple ways:
+Raw or processed images can be viewed in three ways:
 
-1.  Within GCP, individual raw images can be accessed and viewed in their [respective buckets](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). Clicking on individual image links within a bucket provides some limited data about the image as well as an image preview. ESD aims to build a cloud-native image viewer application to easily view multiple images at a time, but this is not a current project.
+1. Within GCP, individual raw images can be accessed and viewed in their [respective buckets](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). Selecting an individual image link within a bucket provides basic metadata about the image and an image preview. ESD aims to build a cloud-native image viewer application to view multiple images at once, though this is not an active project.
 
-2. All raw imagery have been mirrored in [VIAME-Web-AMLR](https://docs.google.com/document/d/1DkHcd-qOifNqWKxoRQpj2Gyjx2tSGKbEZNl9pf-gBjQ/edit?usp=sharing). Video and Image Analytics for Marine Environments (VIAME) is a NMFS-funded, open-source toolbox for building machine-learning models and running pipelines for automatic identification of specified targets in imagery. Imagery can be viewed using the VIAME-Web annotator with the appropriate VIAME access.
+2. All raw imagery has been mirrored in [VIAME-Web-AMLR](https://docs.google.com/document/d/1DkHcd-qOifNqWKxoRQpj2Gyjx2tSGKbEZNl9pf-gBjQ/edit?usp=sharing). Video and Image Analytics for Marine Environments (VIAME) is a National Marine Fisheries Service (NMFS)-funded, open-source toolbox for building machine learning models and running pipelines for automated identification of specified targets in imagery. Imagery can be viewed using the VIAME-Web annotator with appropriate VIAME access.
 
-3. The [Google Cloud Command Line Interface](https://cloud.google.com/sdk/gcloud/reference/storage) can be used to download images to a local computer for viewing using a preferred program.
+3. The [Google Cloud Command Line Interface](https://cloud.google.com/sdk/gcloud/reference/storage) can be used to download images to a local computer for viewing in a preferred application.
 
 ## Shadowgraph Image Processing
 
-Gliders deployed with shadowgraph cameras can collect more than 1 million images per deployment. Therefore, it is impractical for humans to manually review and annotate images. The ESD processes images using computer vision methods. This section describes the current status of these methods, as well as anticipated future directions.
+Gliders deployed with shadowgraph cameras can collect more than 1 million images per deployment, making manual human review and annotation impractical. Instead, ESD processes images using computer vision methods. This section describes the current status of these methods and anticipated future directions.
 
 The current computer vision pipeline processes images by feeding them directly into detector models without any preprocessing steps.
 This pipeline produces detection counts for each plankton class in an image.
 Scientists can then use these detection counts as a proxy for zooplankton activity in the region of the glider.
-Future pipelines might incorporate segmentation models in addition to detection models to calculate organism size and produce biomass estimates.
+Future pipelines may incorporate segmentation models in addition to detection models to calculate organism size and produce biomass estimates.
 
-### Image preprocessing
+### Image Preprocessing
 
-Preprocessing refers to image adjustments that facilitate object detection in images by trained models. Image adjustments may include flat-fielding (correcting for uneven light intensity across an image), adjusting contrast/brightness, or other processing as needed. The most current version of shadowgraph cameras ESD uses (Wassoc V3) produces images that generally do not require preprocessing; models can detect objects even in slightly darkened images. Previous versions of the Wassoc shadowgraph camera sometimes produced images with a dark occlusion resembling a kidney bean, in which case flat-fielding was helpful for detecting objects within the occluded area.
+Preprocessing refers to image adjustments that facilitate object detection by trained models. Image adjustments may include flat-fielding (correcting for uneven light intensity across an image), adjusting contrast and brightness, or applying other processing as needed. The latest shadowgraph camera version used by ESD (Wassoc V3) produces images that generally do not require preprocessing; models can detect objects even in slightly darkened images. Previous versions of the Wassoc shadowgraph camera sometimes produced images with a dark occlusion resembling a kidney bean, in which case flat-fielding helped detect objects within the occluded area.
 
-The current detector workflow skips preprocessing, but future workflows may need to incorporate it. Preprocessing becomes especially necessary when using models like DINOv3, which generate CLS tokens representing the entire image. Preprocessing may also benefit future segmentation models, though those models could potentially use the same training data as detection models, making preprocessing less critical.
+The current detector workflow skips preprocessing, but future workflows may need to incorporate it. Preprocessing becomes especially necessary when using models such as DINOv3, which generate classification (`CLS`) tokens representing the entire image. Preprocessing may also benefit future segmentation models, though those models could potentially use the same training data as detection models, making preprocessing less critical.
 
-Online robust PCA with change point detection may be ideal for this use preprocessing. It can remove artifacts like uneven light intensity and transient objects stuck on the lens (such as barnacles), separating them from biological targets like plankton. Since some artifacts appear and disappear over time, online preprocessing algorithms could adapt to these changes effectively.
+Online robust principal component analysis (PCA) with change-point detection may be ideal for this preprocessing step. It can remove artifacts such as uneven light intensity and transient objects stuck on the lens (such as barnacles), separating them from biological targets like plankton. Because some artifacts appear and disappear gradually over time, online preprocessing algorithms can adapt to these changes effectively.
 
-![Sliding-window robust PCA is effective at isolating plankton and detritus (target data) from uneven lighting and objects stuck on the shadowgraph's lenses (background noise)](images/frame_08_comparison.png)
+![Sliding-window robust PCA is effective at isolating plankton and detritus (target data) from uneven lighting and objects stuck on the shadowgraph's lenses (background noise).](images/frame_08_comparison.png)
 
-### Training models
-Prior to training models, biologists with expertise in the objects of interest hand-annotate images. These annotations consist of bounding boxes drawn around plankton in shadowgraph images, with each box labeled to identify the plankton type it contains. During model training, biologists review and correct model predictions to refine and improve performance. This iterative process is called bootstrapping. All annotation, training, review, and correction occurs within the VIAME environment. Final models are trained using both human-annotated data and human-verified bootstrapped annotation data.
+### Training Models
 
-![Model-generated shadowgraph annotations. The model places bounding boxes and labels on the objects which it detects. The number following the plankton label is the model's confidence in its assignment.](images/annotation_example.png)
+Before training models, biologists with expertise in the target organisms manually annotate images. These annotations consist of bounding boxes drawn around plankton in shadowgraph images, with each box labeled to identify the plankton type it contains. During model training, biologists review and correct model predictions to refine and improve performance. This iterative process is called bootstrapping. All annotation, training, review, and correction occur within the VIAME environment. Final models are trained using both human-annotated data and human-verified bootstrapped annotation data.
 
-Currently, models are trained using the default VIAME configurations, which perform fine-tuning on either pretrained RF-DETR or pretrained Cascade Faster R-CNN models. Since images from gliders are received only after physical recovery at labs, accuracy is prioritized over speed, and larger models like RF-DETR or Cascade Faster R-CNN are chosen rather than faster edge-compute-focused options like YOLO. 
+![Model-generated shadowgraph annotations. The model places bounding boxes and labels on the objects that it detects. The number following the plankton label indicates the model's confidence in its assignment.](images/annotation_example.png)
 
-In the future, flexible models that can accept new plankton classes on demand will be developed. Currently, models are trained on annotated data and detect only the species they were trained on. This approach works well until a new species appears that models cannot recognize. A workflow that allows defining and training on new classes dynamically is being pursued. One potential approach for learning new classes on the fly is clustering model embeddings and performing outlier detection, but this remains a future direction rather than an active focus at present.
+Currently, models are trained using the default VIAME configurations, which fine-tune either pretrained RF-DETR or pretrained Cascade Faster R-CNN models. Because glider images are retrieved only after physical recovery, accuracy is prioritized over speed, and larger models such as RF-DETR or Cascade Faster R-CNN are chosen over faster edge-compute options such as YOLO.
+
+In the future, flexible models that can accept new plankton classes on demand will be developed. Currently, models are trained on annotated data and detect only the taxa on which they were trained. This approach works well until an unfamiliar taxon appears that the models cannot recognize. ESD is pursuing a workflow that allows defining and training on new classes dynamically. One potential approach for learning new classes on the fly is clustering model embeddings and performing outlier detection, though this remains a future direction rather than an active focus.
 
 ### Segmentation
 
-Image segmentation delineates exact object or region boundaries by classifying every single pixel in the image. Currently, the pipeline trains detector models that do not perform segmentation. In the future, segmentation will be incorporated to enable size estimates for plankton. However, plankton orientation must also be accounted for: even though shadowgraph optics are telecentric, plankton can orient themselves differently relative to the sensor. For example, a plankton swimming directly toward or away from the sensor occupies fewer pixels than one swimming sideways, which affects size measurements.
+Image segmentation delineates exact object or region boundaries by classifying every pixel in an image. Currently, the pipeline trains detector models that do not perform segmentation. In the future, segmentation will be incorporated to enable plankton size estimates. However, plankton orientation must also be accounted for: even though shadowgraph optics are telecentric, organisms can orient themselves differently relative to the sensor. For example, an organism swimming directly toward or away from the sensor occupies fewer pixels than one swimming sideways, which affects size measurements.
 
-Note: the below images both show this same workflow, and thus are simply different ways of framing said workflow.
+**Note:** Both diagrams in the tabs below illustrate the same workflow framed in two different ways.
 
 ::: {.panel-tabset}
 
 ### Workflow v1
 
-![Shadowgraph image processing workflow, v1](images/shadowgraph-image-processing-1.jpg)
-Shadowgraph image processing workflow, v1
+![Shadowgraph image processing workflow, v1.](images/shadowgraph-image-processing-1.jpg)
 
 ### Workflow v2
 
-![Shadowgraph image processing workflow, v2](images/shadowgraph-image-processing-2.jpg) 
-Shadowgraph image processing workflow, v2
+![Shadowgraph image processing workflow, v2.](images/shadowgraph-image-processing-2.jpg)
 
 :::
-<!-- https://docs.google.com/presentation/d/146TYKk_JGd-9ORrBDMe7uc5pssvGpIoNWCSZLD3YNFo/edit?usp=sharing 
+<!-- https://docs.google.com/presentation/d/146TYKk_JGd-9ORrBDMe7uc5pssvGpIoNWCSZLD3YNFo/edit?usp=sharing
 ![Shadowgraph image processing workflow, v1](images/shadowgraph-image-processing-1.jpg){width=80%}-->
 
 <details>
-<summary>Deprecated AMLR workflow</summary>
+<summary>Deprecated AMLR Workflow</summary>
 
 ### Preprocessing and Segmentation
 
