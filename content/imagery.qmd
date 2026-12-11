@@ -49,9 +49,9 @@ Preprocessing refers to image adjustments that facilitate object detection by tr
 
 The current detector workflow skips preprocessing, but future workflows may need to incorporate it. Preprocessing becomes especially necessary when using models such as DINOv3, which generate classification (`CLS`) tokens representing the entire image. Preprocessing may also benefit future segmentation models, though those models could potentially use the same training data as detection models, making preprocessing less critical.
 
-Online robust principal component analysis (PCA) with change-point detection may be ideal for this preprocessing step. It can remove artifacts such as uneven light intensity and transient objects stuck on the lens (such as barnacles), separating them from biological targets like plankton. Because some artifacts appear and disappear gradually over time, online preprocessing algorithms can adapt to these changes effectively.
+Online robust principal component analysis (PCA) with change-point detection ([Xiao et al., 2017](https://doi.org/10.48550/arXiv.1702.05698)) may be ideal for this preprocessing step. It can remove artifacts such as uneven light intensity and transient objects stuck on the lens (such as barnacles), separating them from biological targets like plankton. Because some artifacts appear and disappear gradually over time, online preprocessing algorithms can adapt to these changes effectively.
 
-![Sliding-window robust PCA is effective at isolating plankton and detritus (target data) from uneven lighting and objects stuck on the shadowgraph's lenses (background noise).](images/frame_08_comparison.png){fig-alt="A 3-row by 4-column comparison grid for circular shadowgraph frame calanus-20260824 across four lambda penalty multipliers (0.5x, 1x, 2x, and 4x). Row 1 shows the identical original grayscale frame (190 to 220 DN) with uneven illumination, dark filamentous streaks across the top, and scattered small dark specks. Row 2 shows the low-rank background L (190 to 220 DN), capturing only uneven lighting at 0.5x and 1x while progressively absorbing faint streaks at 2x and 4x. Row 3 shows the signed sparse residual S (-8 to +8 DN diverging blue-white-red scale), isolating the dark streaks and small targets in blue against a clean white background as background noise diminishes from 0.5x to 4x."}
+![Sliding-window robust PCA decomposition of a shadowgraph frame across four penalty multipliers ($\lambda = 0.5\times, 1\times, 2\times, 4\times$). Separating the original image (top) into a low-rank background $L$ (middle) and a signed sparse residual $S$ (bottom) isolates transient targets (such as plankton, detritus, and filamentous streaks) from uneven illumination. Increasing $\lambda$ reduces background noise in $S$, though higher values ($2\times$ and $4\times$) begin absorbing faint streaks into $L$.](images/frame_08_comparison.png){fig-alt="A 3-row by 4-column comparison grid for circular shadowgraph frame calanus-20260824 across four lambda penalty multipliers (0.5x, 1x, 2x, and 4x). Row 1 shows the identical original grayscale frame (190 to 220 DN) with uneven illumination, dark filamentous streaks across the top, and scattered small dark specks. Row 2 shows the low-rank background L (190 to 220 DN), capturing only uneven lighting at 0.5x and 1x while progressively absorbing faint streaks at 2x and 4x. Row 3 shows the signed sparse residual S (-8 to +8 DN diverging blue-white-red scale), isolating the dark streaks and small targets in blue against a clean white background as background noise diminishes from 0.5x to 4x."}
 
 ### Training Models
 
@@ -66,64 +66,3 @@ In the future, flexible models that can accept new plankton classes on demand wi
 ### Segmentation
 
 Image segmentation delineates exact object or region boundaries by classifying every pixel in an image. Currently, the pipeline trains detector models that do not perform segmentation. In the future, segmentation will be incorporated to enable plankton size estimates. However, plankton orientation must also be accounted for: even though shadowgraph optics are telecentric, organisms can orient themselves differently relative to the sensor. For example, an organism swimming directly toward or away from the sensor occupies fewer pixels than one swimming sideways, which affects size measurements.
-
-::: {.callout-note}
-Both diagrams in the tabs below illustrate the same workflow framed in two different ways.
-:::
-
-::: {.panel-tabset}
-
-### Workflow v1
-
-![Shadowgraph image processing workflow, v1.](images/shadowgraph-image-processing-1.jpg)
-
-### Workflow v2
-
-![Shadowgraph image processing workflow, v2.](images/shadowgraph-image-processing-2.jpg)
-:::
-<!-- https://docs.google.com/presentation/d/146TYKk_JGd-9ORrBDMe7uc5pssvGpIoNWCSZLD3YNFo/edit?usp=sharing
-![Shadowgraph image processing workflow, v1](images/shadowgraph-image-processing-1.jpg){width=80%}-->
-<details>
-<summary>Deprecated AMLR Workflow</summary>
-
-### Preprocessing and Segmentation
-
-All preprocessing and object detection/segmentation steps are currently performed by code in the [shaip repo](https://github.com/us-amlr/shaip) (shadowgraph image processing). This codebase was originally developed as a Jupyter notebook by Randy Cutter based on work done by Ohman/Ellen for processing Zooglider images, e.g. [here](https://doi.org/10.1002/lom3.10301) and [here](https://www.proquest.com/dissertations-theses/improving-biological-object-classification/docview/2161240941/se-2?accountid=28257). It has since been refactored into the Python toolbox [sg](https://github.com/us-amlr/shaip/tree/main/sgimageproc). For details on the algorithms used and instructions on how to run this code, see the README on the repo homepage.
-
-All currently processed imagery can be found in [amlr-gliders-imagery-proc-dev](https://console.cloud.google.com/storage/browser/amlr-gliders-imagery-proc-dev). Like the raw imagery bucket, the amlr-gliders-imagery-proc-dev bucket mirrors the directory structure of the amlr-gliders-deployments-dev bucket. These processed imagery are also viewable as described [above](#viewing-images).
-
-The processing output includes the following folders:
-
-- **regions**: Region of interest (ROI) blobs, created using Ohman/Ellen methods. This folder contains Dir#### folders, matching the raw data.
-- **regions-tmser**: Region of interest (ROI) blobs, created using an adapted version of Oregon State's [Threshold MSER In Situ Plankton Segmentation](https://github.com/paradom/Threshold-MSER). Most deployments do not have this output, as this method has not been tuned to work well with ESD shadowgraph imagery.
-- **jpgorig-regions**: jpg of the original (i.e., raw) image, with ROI boundaries from the Ohman/Ellen segmentation methods outlined in red.
-- **images-imgff**: Flat-fielded images, used in the segmentation
-- **images-ffPCG**: Flat-fielded images, which also have had pixel gamma correction factors applied. 
-
-### Classification
-
-After creating ROIs through the preprocessing and segmentation steps described above, those ROIs need to be labeled/classified, and these labels/classifications need to be validated by a trained observer.
-
-#### Model Training
-
-To train an ML model to classify the ROIs as different classes, e.g. plankton species requires an image library of already-classified images that can be used as ground-truth data for the model. ESD is currently using the  In Situ Ichthyoplankton Imaging System (ISIIS) image library, courtesy of researchers at Oregon State University, for training full frame classifier models. This library consists of 174 classes of objects, and can be found [here](https://console.cloud.google.com/storage/browser/esd-image-library-dev/isiis-library).
-
-In early 2024, Randy used the ISIIS image library to train two models using VIAME-Web-AMLR (VWA): isiis-train02-clas-svm-lab81, and isiis-train02-clas-res01-lab81. Both of these models have 81 classes, and are available in VWA. Per Randy, the resnet (isiis-train02-clas-res01-lab81) theoretically should be better, but has so far been outperformed by the SVM. This is probably because of not enough training data relative to the number of input classes. Randy also was experimenting with training a yolo v7 model, but this model was not really tested. Thus, currently the resnet is the best model that we have for running on segmented ROIs.
-
-#### Generating and Validating Predictions
-
-**NOTE: these steps of running a model on ROIs and validating subsequent predictions are currently on hold.** Specifically, ESD is currently pushing down two paths in parallel: 1) evaluating and improving current preprocessing and segmentation efforts, and 2) performing manual annotations on raw imagery, and extracting user-annotated ROIs to build an ESD image library.
-
-For information on how to run these models on a folder of ROIs, see [here](https://docs.google.com/document/d/1xQnXVTCI7r5Yi39wrVuK0NaJS3yf4NE2_vfBbxlD9Bc/edit?usp=sharing). For information about how to validate model predictions, see [here](https://docs.google.com/document/d/1-FqtAjUGWBAd0wkqsXvY3q8Ks0zuT-_0EIW-N9rKebY/edit?usp=sharing). 
-
-### Future Directions
-
-- ESD [Image processing resources](https://docs.google.com/document/d/1nNpBzIa1ky8E8HIw-UFL8SGkuTt9OtcyW5IfbSqywK0/edit?usp=sharing)
-
-- Tune and adapt current code/pipelines (in progress). This work is currently being done by ESD staff.
-
-- Work to tune and evaluate alternative segmentation algorithms, e.g. [https://github.com/paradom/Threshold-MSER](https://github.com/paradom/Threshold-MSER)
-
-- Tie in with Optics SI efforts, e.g. [https://github.com/sullichrosu/Njobvu-AI](https://github.com/sullichrosu/Njobvu-AI)
-
-</details>
