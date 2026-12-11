@@ -70,6 +70,8 @@ format:
     toc-depth: 4
     include-in-header: analytics.html
 
+bibliography: references.bib
+
 filters:
   - include-files.lua
   - quarto
