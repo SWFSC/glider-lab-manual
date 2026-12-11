@@ -25,7 +25,7 @@ These files are stored in the [imagery metadata bucket](https://console.cloud.go
 
 Raw or processed images can be viewed multiple ways:
 
-1.  Within GCP, individual raw images can be accessed and viewed in their [respective buckets] (https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in;tab=objects?prefix=&forceOnObjectsSortingFiltering=false). Clicking on individual image links within a bucket provides some limited data about the image as well as an image preview. ESD aims to build a cloud-native image viewer application to easily view multiple images at a time, but this is not a current project.
+1.  Within GCP, individual raw images can be accessed and viewed in their [respective buckets](https://console.cloud.google.com/storage/browser/swfscesd-glider-imagery-data-in). Clicking on individual image links within a bucket provides some limited data about the image as well as an image preview. ESD aims to build a cloud-native image viewer application to easily view multiple images at a time, but this is not a current project.
 
 2. All raw imagery have been mirrored in [VIAME-Web-AMLR](https://docs.google.com/document/d/1DkHcd-qOifNqWKxoRQpj2Gyjx2tSGKbEZNl9pf-gBjQ/edit?usp=sharing). Video and Image Analytics for Marine Environments (VIAME) is a NMFS-funded, open-source toolbox for building machine-learning models and running pipelines for automatic identification of specified targets in imagery. Imagery can be viewed using the VIAME-Web annotator with the appropriate VIAME access.
 
@@ -33,29 +33,35 @@ Raw or processed images can be viewed multiple ways:
 
 ## Shadowgraph Image Processing
 
-Gliders deployed with shadowgraph cameras can collect more than 1 million images per deployment. Therefore, it is impractical for humans to manually review and annotate images. The ESD processes images using artificial intelligence/machine learning (AI/ML) methods. This section describes the current status of these methods, as well as anticipated future directions.
+Gliders deployed with shadowgraph cameras can collect more than 1 million images per deployment. Therefore, it is impractical for humans to manually review and annotate images. The ESD processes images using computer vision methods. This section describes the current status of these methods, as well as anticipated future directions.
 
-Processing shadowgraph imagery involves three main steps: 
+The current computer vision pipeline processes images by feeding them directly into detector models without any preprocessing steps.
+This pipeline produces detection counts for each plankton class in an image.
+Scientists can then use these detection counts as a proxy for zooplankton activity in the region of the glider.
+Future pipelines might incorporate segmentation models in addition to detection models to calculate organism size and produce biomass estimates.
 
-1. **Pre-processing**
+### Image preprocessing
 
-Pre-processing refers to image adjustments that facilitate object detection in images by trained models. Image adjustments may include flat-fielding (correcting for uneven light intensity across an image), adjusting contrast/brightness, or other processing as needed. The most current version of shadowgraph cameras ESD uses (Wassoc V3) produces images that generally do not require pre-processing; models can detect objects even in slightly darkened images. Previous versions of the Wassoc shadowgraph camera sometimes produced images with a dark occlusion resembling a kidney bean, in which case flat-fielding was helpful for detecting objects within the occluded area. 
+Preprocessing refers to image adjustments that facilitate object detection in images by trained models. Image adjustments may include flat-fielding (correcting for uneven light intensity across an image), adjusting contrast/brightness, or other processing as needed. The most current version of shadowgraph cameras ESD uses (Wassoc V3) produces images that generally do not require preprocessing; models can detect objects even in slightly darkened images. Previous versions of the Wassoc shadowgraph camera sometimes produced images with a dark occlusion resembling a kidney bean, in which case flat-fielding was helpful for detecting objects within the occluded area.
 
-2. **Segmentation**
+The current detector workflow skips preprocessing, but future workflows may need to incorporate it. Preprocessing becomes especially necessary when using models like DINOv3, which generate CLS tokens representing the entire image. Preprocessing may also benefit future segmentation models, though those models could potentially use the same training data as detection models, making preprocessing less critical.
 
-Segmentation refers to object detection within images to create regions of interest (ROIs) that are then used to train models. Currently, we train detector models that do not require segmentation. In cases when manual hand-annotations are necessary to refine a model, these can be done in the VIAME environment.
+Online robust PCA with change point detection may be ideal for this use preprocessing. It can remove artifacts like uneven light intensity and transient objects stuck on the lens (such as barnacles), separating them from biological targets like plankton. Since some artifacts appear and disappear over time, online preprocessing algorithms could adapt to these changes effectively.
 
+![Sliding-window robust PCA is effective at isolating plankton and detritus (target data) from uneven lighting and objects stuck on the shadowgraph's lenses (background noise)](images/frame_08_comparison.png)
 
-3. **Classification**
+### Training models
+Prior to training models, biologists with expertise in the objects of interest hand-annotate images. These annotations consist of bounding boxes drawn around plankton in shadowgraph images, with each box labeled to identify the plankton type it contains. During model training, biologists review and correct model predictions to refine and improve performance. This iterative process is called bootstrapping. All annotation, training, review, and correction occurs within the VIAME environment. Final models are trained using both human-annotated data and human-verified bootstrapped annotation data.
 
-Classification refers to using trained machine-learning (ML) models to classify ROIs. Prior to training models, biologists with expertise in the objects of interest hand-annotate images to create the ROIs used to train models. During the model training process, biologists then review and correct model predictions in order to refine and improve the model's performance. All hand-annotating, model training, reviewing, and correcting is done within the VIAME environment. 
+![Model-generated shadowgraph annotations. The model places bounding boxes and labels on the objects which it detects. The number following the plankton label is the model's confidence in its assignment.](images/annotation_example.png)
 
-## Model Selection
+Currently, models are trained using the default VIAME configurations, which perform fine-tuning on either pretrained RF-DETR or pretrained Cascade Faster R-CNN models. Since images from gliders are received only after physical recovery at labs, accuracy is prioritized over speed, and larger models like RF-DETR or Cascade Faster R-CNN are chosen rather than faster edge-compute-focused options like YOLO. 
 
-ESD currently uses the default deep learning model type within VIAME to classify ROIs, which is a model trained on annotated data. The default deep-learning detector in VIAME is the [NetHarn Cascade Faster R-CNN (CFRNN)](https://viame.readthedocs.io/en/latest/sections/object_detection.html) because of its accuracy across a broad range of object types and sizes. Although "You Only Look Once" (YOLO) models are commonly used in image analysis and also use a convolutional neural network (CNN), training YOLO models requires far more annotated data to produce a high-performing model (CHECK THIS - IS THIS RIGHT?????). 
+In the future, flexible models that can accept new plankton classes on demand will be developed. Currently, models are trained on annotated data and detect only the species they were trained on. This approach works well until a new species appears that models cannot recognize. A workflow that allows defining and training on new classes dynamically is being pursued. One potential approach for learning new classes on the fly is clustering model embeddings and performing outlier detection, but this remains a future direction rather than an active focus at present.
 
-uses NetHarn, which is a framework for training PyTorch models and is described in detail [here](https://gitlab.kitware.com/computer-vision/netharn).  
+### Segmentation
 
+Image segmentation delineates exact object or region boundaries by classifying every single pixel in the image. Currently, the pipeline trains detector models that do not perform segmentation. In the future, segmentation will be incorporated to enable size estimates for plankton. However, plankton orientation must also be accounted for: even though shadowgraph optics are telecentric, plankton can orient themselves differently relative to the sensor. For example, a plankton swimming directly toward or away from the sensor occupies fewer pixels than one swimming sideways, which affects size measurements.
 
 Note: the below images both show this same workflow, and thus are simply different ways of framing said workflow.
 
